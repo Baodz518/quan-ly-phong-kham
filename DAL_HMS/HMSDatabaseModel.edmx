@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="HMSModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="BenhNhan">
+          <Key>
+            <PropertyRef Name="IDBenhNhan" />
+          </Key>
+          <Property Name="IDBenhNhan" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Ho" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Ten" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="GioiTinh" Type="nvarchar" MaxLength="10" />
+          <Property Name="NgaySinh" Type="date" />
+          <Property Name="SoDienThoai" Type="varchar" MaxLength="20" />
+          <Property Name="Email" Type="varchar" MaxLength="100" />
+          <Property Name="DiaChi" Type="nvarchar" MaxLength="255" />
+          <Property Name="GhiChu" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="DungCu">
+          <Key>
+            <PropertyRef Name="IDDungCu" />
+          </Key>
+          <Property Name="IDDungCu" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenDungCu" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="NhaCungCap" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="SoLuong" Type="int" Nullable="false" />
+          <Property Name="NgayNhap" Type="date" Nullable="false" />
+          <Property Name="TinhTrang" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HoSoBenhAn">
+          <Key>
+            <PropertyRef Name="IDHoSo" />
+          </Key>
+          <Property Name="IDHoSo" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IDBenhNhan" Type="int" Nullable="false" />
+          <Property Name="TrieuChung" Type="nvarchar" MaxLength="500" />
+          <Property Name="ChanDoan" Type="nvarchar" MaxLength="500" />
+          <Property Name="PhuongPhapDieuTri" Type="nvarchar" MaxLength="500" />
+          <Property Name="GhiChu" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="Thuoc">
+          <Key>
+            <PropertyRef Name="IDThuoc" />
+          </Key>
+          <Property Name="IDThuoc" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NhaCungCap" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="TenThuoc" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="SoLuong" Type="int" Nullable="false" />
+          <Property Name="NgayHetHan" Type="date" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__HoSoBenhA__IDBen__49C3F6B7">
+          <End Role="BenhNhan" Type="Self.BenhNhan" Multiplicity="1" />
+          <End Role="HoSoBenhAn" Type="Self.HoSoBenhAn" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BenhNhan">
+              <PropertyRef Name="IDBenhNhan" />
+            </Principal>
+            <Dependent Role="HoSoBenhAn">
+              <PropertyRef Name="IDBenhNhan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="HMSModelStoreContainer">
+          <EntitySet Name="BenhNhan" EntityType="Self.BenhNhan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DungCu" EntityType="Self.DungCu" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HoSoBenhAn" EntityType="Self.HoSoBenhAn" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Thuoc" EntityType="Self.Thuoc" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__HoSoBenhA__IDBen__49C3F6B7" Association="Self.FK__HoSoBenhA__IDBen__49C3F6B7">
+            <End Role="BenhNhan" EntitySet="BenhNhan" />
+            <End Role="HoSoBenhAn" EntitySet="HoSoBenhAn" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="HMSModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="BenhNhan">
+          <Key>
+            <PropertyRef Name="IDBenhNhan" />
+          </Key>
+          <Property Name="IDBenhNhan" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Ho" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Ten" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="GioiTinh" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="NgaySinh" Type="DateTime" Precision="0" />
+          <Property Name="SoDienThoai" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="DiaChi" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="GhiChu" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="HoSoBenhAns" Relationship="Self.FK__HoSoBenhA__IDBen__49C3F6B7" FromRole="BenhNhan" ToRole="HoSoBenhAn" />
+        </EntityType>
+        <EntityType Name="DungCu">
+          <Key>
+            <PropertyRef Name="IDDungCu" />
+          </Key>
+          <Property Name="IDDungCu" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenDungCu" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="NhaCungCap" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SoLuong" Type="Int32" Nullable="false" />
+          <Property Name="NgayNhap" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="TinhTrang" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HoSoBenhAn">
+          <Key>
+            <PropertyRef Name="IDHoSo" />
+          </Key>
+          <Property Name="IDHoSo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IDBenhNhan" Type="Int32" Nullable="false" />
+          <Property Name="TrieuChung" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="ChanDoan" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="PhuongPhapDieuTri" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="GhiChu" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="BenhNhan" Relationship="Self.FK__HoSoBenhA__IDBen__49C3F6B7" FromRole="HoSoBenhAn" ToRole="BenhNhan" />
+        </EntityType>
+        <EntityType Name="Thuoc">
+          <Key>
+            <PropertyRef Name="IDThuoc" />
+          </Key>
+          <Property Name="IDThuoc" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NhaCungCap" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TenThuoc" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SoLuong" Type="Int32" Nullable="false" />
+          <Property Name="NgayHetHan" Type="DateTime" Nullable="false" Precision="0" />
+        </EntityType>
+        <Association Name="FK__HoSoBenhA__IDBen__49C3F6B7">
+          <End Role="BenhNhan" Type="Self.BenhNhan" Multiplicity="1" />
+          <End Role="HoSoBenhAn" Type="Self.HoSoBenhAn" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BenhNhan">
+              <PropertyRef Name="IDBenhNhan" />
+            </Principal>
+            <Dependent Role="HoSoBenhAn">
+              <PropertyRef Name="IDBenhNhan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="HMSEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BenhNhans" EntityType="Self.BenhNhan" />
+          <EntitySet Name="DungCus" EntityType="Self.DungCu" />
+          <EntitySet Name="HoSoBenhAns" EntityType="Self.HoSoBenhAn" />
+          <EntitySet Name="Thuocs" EntityType="Self.Thuoc" />
+          <AssociationSet Name="FK__HoSoBenhA__IDBen__49C3F6B7" Association="Self.FK__HoSoBenhA__IDBen__49C3F6B7">
+            <End Role="BenhNhan" EntitySet="BenhNhans" />
+            <End Role="HoSoBenhAn" EntitySet="HoSoBenhAns" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="HMSModelStoreContainer" CdmEntityContainer="HMSEntities">
+          <EntitySetMapping Name="BenhNhans">
+            <EntityTypeMapping TypeName="HMSModel.BenhNhan">
+              <MappingFragment StoreEntitySet="BenhNhan">
+                <ScalarProperty Name="IDBenhNhan" ColumnName="IDBenhNhan" />
+                <ScalarProperty Name="Ho" ColumnName="Ho" />
+                <ScalarProperty Name="Ten" ColumnName="Ten" />
+                <ScalarProperty Name="GioiTinh" ColumnName="GioiTinh" />
+                <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+                <ScalarProperty Name="SoDienThoai" ColumnName="SoDienThoai" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+                <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DungCus">
+            <EntityTypeMapping TypeName="HMSModel.DungCu">
+              <MappingFragment StoreEntitySet="DungCu">
+                <ScalarProperty Name="IDDungCu" ColumnName="IDDungCu" />
+                <ScalarProperty Name="TenDungCu" ColumnName="TenDungCu" />
+                <ScalarProperty Name="NhaCungCap" ColumnName="NhaCungCap" />
+                <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
+                <ScalarProperty Name="NgayNhap" ColumnName="NgayNhap" />
+                <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HoSoBenhAns">
+            <EntityTypeMapping TypeName="HMSModel.HoSoBenhAn">
+              <MappingFragment StoreEntitySet="HoSoBenhAn">
+                <ScalarProperty Name="IDHoSo" ColumnName="IDHoSo" />
+                <ScalarProperty Name="IDBenhNhan" ColumnName="IDBenhNhan" />
+                <ScalarProperty Name="TrieuChung" ColumnName="TrieuChung" />
+                <ScalarProperty Name="ChanDoan" ColumnName="ChanDoan" />
+                <ScalarProperty Name="PhuongPhapDieuTri" ColumnName="PhuongPhapDieuTri" />
+                <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Thuocs">
+            <EntityTypeMapping TypeName="HMSModel.Thuoc">
+              <MappingFragment StoreEntitySet="Thuoc">
+                <ScalarProperty Name="IDThuoc" ColumnName="IDThuoc" />
+                <ScalarProperty Name="NhaCungCap" ColumnName="NhaCungCap" />
+                <ScalarProperty Name="TenThuoc" ColumnName="TenThuoc" />
+                <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
+                <ScalarProperty Name="NgayHetHan" ColumnName="NgayHetHan" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

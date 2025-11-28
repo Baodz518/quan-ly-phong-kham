@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="7bc7915b79b4419f824541688b3eedb4" Name="Diagram1">
+        <EntityTypeShape EntityType="QLPhongKhamModel.BenhNhan" Width="1.5" PointX="0.75" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLPhongKhamModel.ChiTietHoaDon" Width="1.5" PointX="7.5" PointY="5.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLPhongKhamModel.ChiTietPhacDo" Width="1.5" PointX="5.25" PointY="9.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLPhongKhamModel.ChiTietPhacDoThuoc" Width="1.5" PointX="5.25" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLPhongKhamModel.ChiTietPhieuNhap" Width="1.5" PointX="5.25" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLPhongKhamModel.ChiTietPhieuXuat" Width="1.5" PointX="10.5" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLPhongKhamModel.HoaDon" Width="1.5" PointX="5.25" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLPhongKhamModel.HoSoBenhAn" Width="1.5" PointX="3" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLPhongKhamModel.KhoThuoc" Width="1.5" PointX="8.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLPhongKhamModel.NhaCungCap" Width="1.5" PointX="6" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLPhongKhamModel.NhanVien" Width="1.5" PointX="0.75" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLPhongKhamModel.PhacDo" Width="1.5" PointX="3" PointY="12.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLPhongKhamModel.PhieuNhapKho" Width="1.5" PointX="3" PointY="16.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLPhongKhamModel.PhieuXuatKho" Width="1.5" PointX="8.25" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLPhongKhamModel.sysdiagram" Width="1.5" PointX="0.75" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLPhongKhamModel.TaiKhoan" Width="1.5" PointX="3" PointY="19" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLPhongKhamModel.TonKho" Width="1.5" PointX="10.5" PointY="5.5" IsExpanded="true" />
+        <AssociationConnector Association="QLPhongKhamModel.FK__HoaDon__MaBenhNh__5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="QLPhongKhamModel.FK__HoSoBenhA__MaBen__4222D4EF" ManuallyRouted="false" />
+        <AssociationConnector Association="QLPhongKhamModel.FK__ChiTietHo__MaHoa__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="QLPhongKhamModel.FK__ChiTietPh__MaHoS__6B24EA82" ManuallyRouted="false" />
+        <AssociationConnector Association="QLPhongKhamModel.FK__ChiTietPh__MaPha__6C190EBB" ManuallyRouted="false" />
+        <AssociationConnector Association="QLPhongKhamModel.FK__ChiTietPh__MaPha__6FE99F9F" ManuallyRouted="false" />
+        <AssociationConnector Association="QLPhongKhamModel.FK__ChiTietPh__MaThu__70DDC3D8" ManuallyRouted="false" />
+        <AssociationConnector Association="QLPhongKhamModel.FK__ChiTietPh__MaPhi__4D94879B" ManuallyRouted="false" />
+        <AssociationConnector Association="QLPhongKhamModel.FK__ChiTietPh__MaThu__4E88ABD4" ManuallyRouted="false" />
+        <AssociationConnector Association="QLPhongKhamModel.FK__ChiTietPh__MaPhi__571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="QLPhongKhamModel.FK__ChiTietPh__MaThu__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="QLPhongKhamModel.FK__HoaDon__MaHoSo__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="QLPhongKhamModel.FK__HoSoBenhA__MaBac__4316F928" ManuallyRouted="false" />
+        <AssociationConnector Association="QLPhongKhamModel.FK__PhieuXuat__MaHoS__534D60F1" ManuallyRouted="false" />
+        <AssociationConnector Association="QLPhongKhamModel.FK__KhoThuoc__MaNCC__151B244E" ManuallyRouted="false" />
+        <AssociationConnector Association="QLPhongKhamModel.FK__TonKho__MaThuoc__75A278F5" ManuallyRouted="false" />
+        <AssociationConnector Association="QLPhongKhamModel.FK__PhacDo__MaBacSoT__66603565" ManuallyRouted="false" />
+        <AssociationConnector Association="QLPhongKhamModel.FK__PhieuNhap__MaNha__49C3F6B7" ManuallyRouted="false" />
+        <AssociationConnector Association="QLPhongKhamModel.FK__PhieuXuat__MaNha__52593CB8" ManuallyRouted="false" />
+        <AssociationConnector Association="QLPhongKhamModel.FK_TaiKhoan_NhanVien" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

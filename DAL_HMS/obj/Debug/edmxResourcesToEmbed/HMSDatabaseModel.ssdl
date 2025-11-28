@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="HMSModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="BenhNhan">
+    <Key>
+      <PropertyRef Name="IDBenhNhan" />
+    </Key>
+    <Property Name="IDBenhNhan" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Ho" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Ten" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="GioiTinh" Type="nvarchar" MaxLength="10" />
+    <Property Name="NgaySinh" Type="date" />
+    <Property Name="SoDienThoai" Type="varchar" MaxLength="20" />
+    <Property Name="Email" Type="varchar" MaxLength="100" />
+    <Property Name="DiaChi" Type="nvarchar" MaxLength="255" />
+    <Property Name="GhiChu" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="DungCu">
+    <Key>
+      <PropertyRef Name="IDDungCu" />
+    </Key>
+    <Property Name="IDDungCu" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TenDungCu" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="NhaCungCap" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="SoLuong" Type="int" Nullable="false" />
+    <Property Name="NgayNhap" Type="date" Nullable="false" />
+    <Property Name="TinhTrang" Type="nvarchar" MaxLength="100" Nullable="false" />
+  </EntityType>
+  <EntityType Name="HoSoBenhAn">
+    <Key>
+      <PropertyRef Name="IDHoSo" />
+    </Key>
+    <Property Name="IDHoSo" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="IDBenhNhan" Type="int" Nullable="false" />
+    <Property Name="TrieuChung" Type="nvarchar" MaxLength="500" />
+    <Property Name="ChanDoan" Type="nvarchar" MaxLength="500" />
+    <Property Name="PhuongPhapDieuTri" Type="nvarchar" MaxLength="500" />
+    <Property Name="GhiChu" Type="nvarchar" MaxLength="500" />
+  </EntityType>
+  <EntityType Name="Thuoc">
+    <Key>
+      <PropertyRef Name="IDThuoc" />
+    </Key>
+    <Property Name="IDThuoc" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="NhaCungCap" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="TenThuoc" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="SoLuong" Type="int" Nullable="false" />
+    <Property Name="NgayHetHan" Type="date" Nullable="false" />
+  </EntityType>
+  <Association Name="FK__HoSoBenhA__IDBen__49C3F6B7">
+    <End Role="BenhNhan" Type="Self.BenhNhan" Multiplicity="1" />
+    <End Role="HoSoBenhAn" Type="Self.HoSoBenhAn" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="BenhNhan">
+        <PropertyRef Name="IDBenhNhan" />
+      </Principal>
+      <Dependent Role="HoSoBenhAn">
+        <PropertyRef Name="IDBenhNhan" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="HMSModelStoreContainer">
+    <EntitySet Name="BenhNhan" EntityType="Self.BenhNhan" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DungCu" EntityType="Self.DungCu" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="HoSoBenhAn" EntityType="Self.HoSoBenhAn" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Thuoc" EntityType="Self.Thuoc" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__HoSoBenhA__IDBen__49C3F6B7" Association="Self.FK__HoSoBenhA__IDBen__49C3F6B7">
+      <End Role="BenhNhan" EntitySet="BenhNhan" />
+      <End Role="HoSoBenhAn" EntitySet="HoSoBenhAn" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

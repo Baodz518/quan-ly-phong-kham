@@ -1,0 +1,207 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A665D5FC-8522-48AC-A707-06C7DD140C67}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DAL_HMS</RootNamespace>
+    <AssemblyName>DAL_HMS</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BenhNhan.cs">
+      <DependentUpon>QLPhongKham.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ChiTietHoaDon.cs">
+      <DependentUpon>QLPhongKham.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ChiTietPhacDo.cs">
+      <DependentUpon>QLPhongKham.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ChiTietPhacDoThuoc.cs">
+      <DependentUpon>QLPhongKham.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ChiTietPhieuNhap.cs">
+      <DependentUpon>QLPhongKham.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ChiTietPhieuXuat.cs">
+      <DependentUpon>QLPhongKham.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DAL_BenhNhan.cs" />
+    <Compile Include="DAL_DungCu.cs" />
+    <Compile Include="DAL_KhamBenh.cs" />
+    <Compile Include="DAL_Thuoc.cs" />
+    <Compile Include="DungCu.cs">
+      <DependentUpon>HMSDatabaseModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HMSDatabaseModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>HMSDatabaseModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HMSDatabaseModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>HMSDatabaseModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HMSDatabaseModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>HMSDatabaseModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="HoaDon.cs">
+      <DependentUpon>QLPhongKham.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HoSoBenhAn.cs">
+      <DependentUpon>QLPhongKham.tt</DependentUpon>
+    </Compile>
+    <Compile Include="KhoThuoc.cs">
+      <DependentUpon>QLPhongKham.tt</DependentUpon>
+    </Compile>
+    <Compile Include="NhaCungCap.cs">
+      <DependentUpon>QLPhongKham.tt</DependentUpon>
+    </Compile>
+    <Compile Include="NhanVien.cs">
+      <DependentUpon>QLPhongKham.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PhacDo.cs">
+      <DependentUpon>QLPhongKham.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PhieuNhapKho.cs">
+      <DependentUpon>QLPhongKham.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PhieuXuatKho.cs">
+      <DependentUpon>QLPhongKham.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="QLPhongKham.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>QLPhongKham.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="QLPhongKham.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>QLPhongKham.tt</DependentUpon>
+    </Compile>
+    <Compile Include="QLPhongKham.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>QLPhongKham.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="sysdiagram.cs">
+      <DependentUpon>QLPhongKham.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TaiKhoan.cs">
+      <DependentUpon>QLPhongKham.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Thuoc.cs">
+      <DependentUpon>HMSDatabaseModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TonKho.cs">
+      <DependentUpon>QLPhongKham.tt</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DTO_HMS\DTO_HMS.csproj">
+      <Project>{3af8c2ed-f81a-4a4d-9c3c-48578ab54f51}</Project>
+      <Name>DTO_HMS</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <EntityDeploy Include="HMSDatabaseModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>HMSDatabaseModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="HMSDatabaseModel.edmx.diagram">
+      <DependentUpon>HMSDatabaseModel.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+    <EntityDeploy Include="QLPhongKham.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>QLPhongKham.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="QLPhongKham.edmx.diagram">
+      <DependentUpon>QLPhongKham.edmx</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="HMSDatabaseModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>HMSDatabaseModel.edmx</DependentUpon>
+      <LastGenOutput>HMSDatabaseModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="HMSDatabaseModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>HMSDatabaseModel.edmx</DependentUpon>
+      <LastGenOutput>HMSDatabaseModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="QLPhongKham.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>QLPhongKham.edmx</DependentUpon>
+      <LastGenOutput>QLPhongKham.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="QLPhongKham.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>QLPhongKham.edmx</DependentUpon>
+      <LastGenOutput>QLPhongKham.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+</Project>

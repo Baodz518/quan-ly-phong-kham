@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="HMSModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="BenhNhan">
+    <Key>
+      <PropertyRef Name="IDBenhNhan" />
+    </Key>
+    <Property Name="IDBenhNhan" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Ho" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Ten" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="GioiTinh" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="NgaySinh" Type="DateTime" Precision="0" />
+    <Property Name="SoDienThoai" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="DiaChi" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="GhiChu" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="HoSoBenhAns" Relationship="Self.FK__HoSoBenhA__IDBen__49C3F6B7" FromRole="BenhNhan" ToRole="HoSoBenhAn" />
+  </EntityType>
+  <EntityType Name="DungCu">
+    <Key>
+      <PropertyRef Name="IDDungCu" />
+    </Key>
+    <Property Name="IDDungCu" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TenDungCu" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="NhaCungCap" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="SoLuong" Type="Int32" Nullable="false" />
+    <Property Name="NgayNhap" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="TinhTrang" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+  </EntityType>
+  <EntityType Name="HoSoBenhAn">
+    <Key>
+      <PropertyRef Name="IDHoSo" />
+    </Key>
+    <Property Name="IDHoSo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="IDBenhNhan" Type="Int32" Nullable="false" />
+    <Property Name="TrieuChung" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="ChanDoan" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="PhuongPhapDieuTri" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="GhiChu" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="BenhNhan" Relationship="Self.FK__HoSoBenhA__IDBen__49C3F6B7" FromRole="HoSoBenhAn" ToRole="BenhNhan" />
+  </EntityType>
+  <EntityType Name="Thuoc">
+    <Key>
+      <PropertyRef Name="IDThuoc" />
+    </Key>
+    <Property Name="IDThuoc" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="NhaCungCap" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TenThuoc" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="SoLuong" Type="Int32" Nullable="false" />
+    <Property Name="NgayHetHan" Type="DateTime" Nullable="false" Precision="0" />
+  </EntityType>
+  <Association Name="FK__HoSoBenhA__IDBen__49C3F6B7">
+    <End Role="BenhNhan" Type="Self.BenhNhan" Multiplicity="1" />
+    <End Role="HoSoBenhAn" Type="Self.HoSoBenhAn" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="BenhNhan">
+        <PropertyRef Name="IDBenhNhan" />
+      </Principal>
+      <Dependent Role="HoSoBenhAn">
+        <PropertyRef Name="IDBenhNhan" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="HMSEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="BenhNhans" EntityType="Self.BenhNhan" />
+    <EntitySet Name="DungCus" EntityType="Self.DungCu" />
+    <EntitySet Name="HoSoBenhAns" EntityType="Self.HoSoBenhAn" />
+    <EntitySet Name="Thuocs" EntityType="Self.Thuoc" />
+    <AssociationSet Name="FK__HoSoBenhA__IDBen__49C3F6B7" Association="Self.FK__HoSoBenhA__IDBen__49C3F6B7">
+      <End Role="BenhNhan" EntitySet="BenhNhans" />
+      <End Role="HoSoBenhAn" EntitySet="HoSoBenhAns" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

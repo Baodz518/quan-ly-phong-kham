@@ -1,0 +1,159 @@
+﻿<Window x:Class="GUI_HMS.FMain"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        Title="FMain" ResizeMode="NoResize" 
+        WindowStartupLocation="CenterScreen" WindowState="Maximized" Width="1440" Height="810" Background="#FFEEEEEE">
+    <Window.Resources>
+        <ResourceDictionary Source="ResourceDictionary.xaml"/>
+    </Window.Resources>
+
+    <Grid Margin="0,0,0,-0.4">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" MinHeight="49.6"/>
+            <RowDefinition Height="Auto" MinHeight="59.2"/>
+            <RowDefinition Height="Auto" MinHeight="66.4"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" BorderBrush="Black" BorderThickness="1"  
+                    Background="{DynamicResource {x:Static SystemColors.HotTrackBrushKey}}" Margin="0,0,0,58.8" Grid.RowSpan="2" >
+            <Label Content="QUẢN LÝ PHÒNG KHÁM" 
+                       FontWeight="Bold" FontSize="16" VerticalAlignment="Center" 
+                       Foreground="{DynamicResource {x:Static SystemColors.ControlLightLightBrushKey}}" 
+                       VerticalContentAlignment="Center"/>
+        </Border>
+
+        <!-- Menu -->
+        <StackPanel Margin="0,0.4,0,33.8" Grid.Row="1">
+            <Menu Height="25" Background="{DynamicResource {x:Static SystemColors.ControlDarkBrushKey}}">
+                <MenuItem Header="_Hệ thống" Height="25" Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" >
+                    <MenuItem Header="_Tài khoản">
+                        <MenuItem.Icon>
+                            <Image Source="Images/account.png"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem x:Name="miChangePassword" Header="_Đổi mật khẩu"  Click="miDoiMatKhau_Click">
+                        <MenuItem.Icon>
+                            <Image Source="Images/change.png"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+
+                    <Separator/>
+                    <MenuItem Header="_Đăng xuất">
+                        <MenuItem.Icon>
+                            <Image Source="Images/logout.png"></Image>
+
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="E_xit" Click="miexit_Click">
+                        <MenuItem.Icon>
+                            <Image Source="Images/exit.png"></Image>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+            </Menu>
+        </StackPanel>
+        <Grid Grid.Row="1" VerticalAlignment="Top"  Height="101" Margin="0,25.4,0,0" Grid.RowSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="103*"/>
+                <ColumnDefinition Width="185*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel HorizontalAlignment="Stretch" Orientation="Horizontal" 
+                        Height="100" VerticalAlignment="Top" Background="White" Grid.ColumnSpan="2">
+                <Border BorderBrush="{DynamicResource {x:Static SystemColors.AppWorkspaceBrushKey}}" 
+                        BorderThickness="1,0" Padding="10,0" Margin="0" >
+                    <StackPanel Margin="0,0,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource IconTabButton}" 
+                            Tag="FQLNhanVien"
+                            Click="LoadView" Margin="0" VerticalAlignment="Bottom">
+                                <StackPanel>
+                                    <Image Source="Images/doctor.png" Width="30" Height="30"/>
+                                    <TextBlock Text="Quản lý nhân viên" FontSize="14"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                        <Label Content="Quản trị" VerticalContentAlignment="Center" 
+                               HorizontalContentAlignment="Center" Padding="0" 
+                               Height="21" Background="{x:Null}"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="{DynamicResource {x:Static SystemColors.AppWorkspaceBrushKey}}" 
+                        BorderThickness="1,0" Padding="10,0" Margin="0" >
+                    <StackPanel Margin="0,0,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource IconTabButton}" 
+                            Tag="FPatient"
+                            Click="LoadView" Margin="0" VerticalAlignment="Bottom">
+                                <StackPanel>
+                                    <Image Source="Images/patient.png" Width="30" Height="30"/>
+                                    <TextBlock Text="Quản lý Bệnh nhân" FontSize="14"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource IconTabButton}" 
+                            Tag="FMedicalRecord"
+                            Click="LoadView" Margin="0" VerticalAlignment="Bottom">
+                                <StackPanel>
+                                    <Image Source="Images/note.png" Width="30" Height="30"/>
+                                    <TextBlock Text="Hồ sơ bệnh án" FontSize="14"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                        <Label Content="Phòng khám" VerticalContentAlignment="Center" 
+                               HorizontalContentAlignment="Center" Padding="0" Height="21" Background="{x:Null}"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="{DynamicResource {x:Static SystemColors.AppWorkspaceBrushKey}}" 
+                        BorderThickness="1,0" Padding="10,0" Margin="0" >
+                    <StackPanel Margin="0,0,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource IconTabButton}" 
+                            Tag="FQLThuoc"
+                            Click="LoadView" Margin="0" VerticalAlignment="Bottom">
+                                <StackPanel>
+                                    <Image Source="Images/medical.png" Width="30" Height="30"/>
+                                    <TextBlock Text="Quản lý thuốc" FontSize="14"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource IconTabButton}" 
+                            Tag="FQLDungCu"
+                            Click="LoadView" Margin="0" VerticalAlignment="Bottom">
+                                <StackPanel>
+                                    <Image Source="Images/input.png" Width="30" Height="30" OpacityMask="{DynamicResource {x:Static SystemColors.ActiveCaptionTextBrushKey}}"/>
+                                    <TextBlock Text="Nhập thuốc" FontSize="14"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                        <Label Content="Quản lý kho" VerticalContentAlignment="Center" 
+                               HorizontalContentAlignment="Center" Padding="0" Height="21" Background="{x:Null}"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="{DynamicResource {x:Static SystemColors.AppWorkspaceBrushKey}}" 
+                        BorderThickness="1,0" Padding="10,0" Margin="0" >
+                    <StackPanel Margin="0,0,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource IconTabButton}" 
+                            Tag="FBill"
+                            Click="LoadView" Margin="0" VerticalAlignment="Bottom">
+                                <StackPanel>
+                                    <Image Source="Images/bill.png" Width="30" Height="35"/>
+                                    <TextBlock Text="Thanh toán" FontSize="14"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                        <Label Content="Thanh toán" VerticalContentAlignment="Center" 
+                               HorizontalContentAlignment="Center" Padding="0" 
+                               Height="21" Background="{x:Null}"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <!-- Content -->
+        <Viewbox Grid.Row="3" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" OpacityMask="White" Margin="0,3,0,0" >
+            <ContentControl HorizontalAlignment="Stretch" VerticalAlignment="Stretch" x:Name="MainContent" Margin="0"/>
+        </Viewbox>
+    </Grid>
+</Window>

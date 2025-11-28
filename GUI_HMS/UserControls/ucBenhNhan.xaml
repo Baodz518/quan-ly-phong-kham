@@ -1,0 +1,179 @@
+﻿<UserControl
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:GUI_HMS.UserControls"
+             xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit" x:Class="GUI_HMS.UserControls.ucBenhNhan"
+             mc:Ignorable="d" 
+   
+             d:DesignHeight="650" d:DesignWidth="1440">
+    <UserControl.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Opacity" Value="1"/>
+            <Setter Property="Background" Value="Black"/>
+            <Setter Property="Foreground" Value="White"/>
+
+            <Style.Triggers>
+                <!-- Khi chuột di chuyển vào nút -->
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Opacity" Value="0.7"/>
+                </Trigger>
+
+                <!-- Khi nút bị vô hiệu hóa (IsEnabled=False) -->
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="Gray"/>
+                    <Setter Property="Foreground" Value="DarkGray"/>
+                    <Setter Property="Opacity" Value="0.5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <Grid Width="1440" Height="650">
+
+
+        <Grid  Grid.Row="0" Grid.Column="0" Background="White" Margin="11,0,10,9">
+
+
+            <Grid.Effect>
+                <DropShadowEffect Color="Black" ShadowDepth="3" BlurRadius="5" Direction="270"/>
+
+            </Grid.Effect>
+            <Border  BorderBrush="{DynamicResource {x:Static SystemColors.ActiveCaptionTextBrushKey}}"
+                     BorderThickness="0" Margin="329,10,220,468.6">
+                <!-- OpacityMask attribute removed -->
+                <Grid Margin="-0.8,-0.8,-0.2,-0.8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="19*"/>
+                        <RowDefinition Height="15*"/>
+                    </Grid.RowDefinitions>
+                    <TextBox x:Name="txtHoTen" HorizontalAlignment="Left" Height="23" Margin="93,31,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" VerticalContentAlignment="Center"/>
+                    <RadioButton x:Name="rbNu" Content="Nữ" HorizontalAlignment="Left" Margin="157,93,0,0" VerticalAlignment="Top" FontSize="14" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="18" Width="38" Grid.RowSpan="2"/>
+                    <RadioButton x:Name="rbNam" Content="Nam" HorizontalAlignment="Left" Margin="93,93,0,0" VerticalAlignment="Top" FontSize="14" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Height="18" Width="49" Grid.RowSpan="2"/>
+                    <DatePicker x:Name="dtpNgaySinh" HorizontalAlignment="Left" Margin="93,62,0,0" VerticalAlignment="Top" Height="23" Width="102"/>
+                    <TextBox x:Name="txtSDT" HorizontalAlignment="Left" Height="23" Margin="329,31,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" VerticalContentAlignment="Center" SpellCheck.IsEnabled="True"/>
+                    <TextBox x:Name="txtEmail" HorizontalAlignment="Left" Height="23" Margin="329,62,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" VerticalContentAlignment="Center"/>
+                    <RichTextBox x:Name="rtbDiaChi" HorizontalAlignment="Left" Height="52" VerticalAlignment="Top" Width="170" Margin="329,93,0,0" Grid.RowSpan="2">
+                        <FlowDocument>
+                            <Paragraph>
+                                <Run Text=""/>
+                            </Paragraph>
+                        </FlowDocument>
+                    </RichTextBox>
+                    <Label Content="Họ tên:" HorizontalAlignment="Left" Margin="10,25,0,0" VerticalAlignment="Top" FontSize="14" Height="29" Width="54"/>
+                    <Label Content="Giới tính:" HorizontalAlignment="Left" Margin="10,87,0,0" VerticalAlignment="Top" FontSize="14" Height="29" Width="66" Grid.RowSpan="2"/>
+                    <Label Content="Ngày sinh:" HorizontalAlignment="Left" Margin="10,58,0,0" VerticalAlignment="Top" FontSize="14" Height="29" Width="75"/>
+                    <Label Content="Số điện thoại:" HorizontalAlignment="Left" Margin="229,25,0,0" VerticalAlignment="Top" FontSize="14" Height="29" Width="94"/>
+                    <Label Content="Email:" HorizontalAlignment="Left" Margin="229,58,0,0" VerticalAlignment="Top" FontSize="14" Height="29" Width="46"/>
+                    <Label Content="Địa chỉ:" HorizontalAlignment="Left" Margin="229,87,0,0" VerticalAlignment="Top" FontSize="14" Height="29" Width="54" Grid.RowSpan="2"/>
+                    <Label x:Name="lblID" Content="" HorizontalAlignment="Left" Margin="293,134.8,0,-86" VerticalAlignment="Top" IsEnabled="False" Foreground="{x:Null}" Height="26" Width="9" Grid.Row="1"/>
+                    <Button x:Name="btnAdd" HorizontalAlignment="Left" Margin="574,33,0,0"
+                            VerticalAlignment="Top" Width="110" Background="#FFBBC7CF" Height="35" Padding="0"
+                            HorizontalContentAlignment="Right" Click="btnAdd_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="{x:Type Button}">
+                                <Border CornerRadius="15" Padding="10" Background="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <StackPanel Orientation="Horizontal" Height="24" Width="60" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <Image Source="/Images/add.png" Width="15" Height="15" Margin="5,0,0,0"/>
+                            <TextBlock Width="31" VerticalAlignment="Center" Padding="0" HorizontalAlignment="Center"
+                                       Margin="0,7,0,7.4" Foreground="White"><Run Text="Thêm"/></TextBlock>
+
+                        </StackPanel>
+
+                    </Button>
+                    <Button x:Name="btnEdit" HorizontalAlignment="Left" Margin="574,89,0,0" VerticalAlignment="Top" Width="110" Background="#FFBBC7CF" Height="35" Padding="0" HorizontalContentAlignment="Right" Click="btnEdit_Click" Grid.RowSpan="2">
+                        <Button.Template>
+                            <ControlTemplate TargetType="{x:Type Button}">
+                                <Border CornerRadius="15" Padding="10" Background="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <StackPanel Orientation="Horizontal" Height="24" Width="60" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <Image Source="/GUI_HMS;component/Images/edit.png" Width="15" Height="15" Margin="5,0,0,0"/>
+                            <TextBlock Width="31" VerticalAlignment="Center" Padding="0" HorizontalAlignment="Center"
+                                       Margin="0,7,0,7.4" Foreground="White"><Run Text="Sửa"/></TextBlock>
+                        </StackPanel>
+
+                    </Button>
+                    <Button x:Name="btnSave" HorizontalAlignment="Left" Margin="709,89,0,0" VerticalAlignment="Top" Width="110" Background="#FFBBC7CF" Height="35" Padding="0" HorizontalContentAlignment="Right" Click="btnSave_Click" Grid.RowSpan="2">
+                        <Button.Template>
+                            <ControlTemplate TargetType="{x:Type Button}">
+                                <Border CornerRadius="15" Padding="10" Background="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <StackPanel Orientation="Horizontal" Height="24" Width="60" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <Image Source="/GUI_HMS;component/Images/save.png" Width="15" Height="15" Margin="5,0,0,0"/>
+                            <TextBlock Width="31" VerticalAlignment="Center" Padding="0" HorizontalAlignment="Center"
+                                Margin="0,7,0,7.4" Foreground="White"><Run Text="Lưu"/></TextBlock>
+                        </StackPanel>
+
+                    </Button>
+                    <Button x:Name="btnDelete" HorizontalAlignment="Left" Margin="709,33,0,0" VerticalAlignment="Top" Width="110" Background="#FFBBC7CF"  Height="35" Padding="0" HorizontalContentAlignment="Right" Click="btnDelete_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="{x:Type Button}">
+                                <Border CornerRadius="15" Padding="10" Background="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <StackPanel Orientation="Horizontal" Height="24" Width="60" VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <Image Source="/GUI_HMS;component/Images/delete.png" Width="15" Height="15" Margin="5,0,0,0"/>
+                            <TextBlock Width="31" VerticalAlignment="Center" Padding="0" HorizontalAlignment="Center"
+                                       Margin="0,7,0,7.4" Foreground="White"><Run Text="Xóa"/></TextBlock>
+                        </StackPanel>
+
+                    </Button>
+                </Grid>
+            </Border>
+            <DataGrid x:Name="dgBenhNhan" HorizontalAlignment="Left" 
+                  VerticalAlignment="Stretch" Margin="0,212,0,-0.4"
+                  AutoGenerateColumns="False"
+                  SelectionChanged="dgBenhNhan_SelectionChanged" Width="1419" BorderBrush="{x:Null}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding ID}" Width="25" />
+                    <DataGridTextColumn Header="Họ tên" Binding="{Binding HoTen}" Width="50"/>
+                    <DataGridTextColumn Header="Giới Tính" Binding="{Binding GioiTinh}" Width="100"/>
+                    <DataGridTextColumn Header="Ngày sinh" Binding="{Binding NgaySinhFormatted}" Width="100"/>
+                    <DataGridTextColumn Header="SĐT" Binding="{Binding SoDienThoai}" Width="150" />
+                    <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="200"  />
+                    <DataGridTextColumn Header="Địa Chỉ" Binding="{Binding DiaChi}" Width="200" />
+                    <DataGridTemplateColumn Header="">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button x:Name="btnKham" Click="btnKham_Click" Foreground="{x:Null}" Width="25" Height="25" Background="{x:Null}" Padding="0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                        <Image Source="/GUI_HMS;component/Images/kham.png"/>
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+
+            </DataGrid>
+            <TextBox x:Name="txtTimKiem" HorizontalAlignment="Left" Height="23" Margin="659,177,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="280" VerticalContentAlignment="Center"/>
+            <Button x:Name="btnSave_Copy" HorizontalAlignment="Left" Margin="944,172,0,0" VerticalAlignment="Top" Width="160" Background="#FFBBC7CF" Height="35" Padding="0" HorizontalContentAlignment="Right" Click="btnSave_Click">
+                <Button.Template>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border CornerRadius="15" Padding="10" Background="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+                <StackPanel Orientation="Horizontal" Height="24" Width="80" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <Image Source="/GUI_HMS;component/Images/search.png" Width="15" Height="15" Margin="5,0,0,0"/>
+                    <TextBlock Width="55" VerticalAlignment="Center" Padding="0" HorizontalAlignment="Center"
+                                Margin="0,4" Foreground="White"><Run Text="Tìm kiếm"/></TextBlock>
+                </StackPanel>
+
+            </Button>
+        </Grid>
+    </Grid>
+</UserControl>
